@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Калькулятор суммы{% endblock %}
+
+{% block content %}
+<h1>Калькулятор суммы</h1>
+
+<form method="post" action="/calc_sum/">
+    {% csrf_token %}
+
+    <p>
+        Первое число:<br>
+        <input name="num1" type="number" step="any" value="{{ num1 }}" required>
+    </p>
+
+    <p>
+        Второе число:<br>
+        <input name="num2" type="number" step="any" value="{{ num2 }}" required>
+    </p>
+
+    <input type="submit" value="Сложить">
+</form>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% if result != None %}
+    <h2>Результат расчёта</h2>
+    <p>{{ num1 }} + {{ num2 }} = <b>{{ result }}</b></p>
+{% endif %}
+{% endblock %}

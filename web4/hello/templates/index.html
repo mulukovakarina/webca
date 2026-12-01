@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Калькулятор дискриминанта{% endblock %}
+
+{% block content %}
+<h1>Расчёт дискриминанта</h1>
+
+<form method="post" action="/calc_discriminant/">
+    {% csrf_token %}
+
+    <p>
+        a:<br>
+        <input name="a" type="number" step="any" value="{{ a }}" required>
+    </p>
+
+    <p>
+        b:<br>
+        <input name="b" type="number" step="any" value="{{ b }}" required>
+    </p>
+
+    <p>
+        c:<br>
+        <input name="c" type="number" step="any" value="{{ c }}" required>
+    </p>
+
+    <input type="submit" value="Рассчитать">
+</form>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% if result != None %}
+    <h2>Результат расчёта</h2>
+    <p>D = b² - 4ac</p>
+    <p>D = {{ result }}</p>
+{% endif %}
+{% endblock %}
