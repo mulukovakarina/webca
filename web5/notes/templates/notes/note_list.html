@@ -1,0 +1,29 @@
+{% extends "notes/base.html" %}
+
+{% block title %}Список заметок{% endblock %}
+
+{% block content %}
+<h1>Список заметок</h1>
+
+<table border="1">
+    <tr>
+        <th>Заголовок</th>
+        <th>Дата создания</th>
+        <th>Просмотр</th>
+    </tr>
+
+    {% for note in notes %}
+    <tr>
+        <td>{{ note.title }}</td>
+        <td>{{ note.created_at }}</td>
+        <td><a href="{% url 'note_detail' note.id %}">Открыть</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">Пока заметок нет.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><a href="{% url 'note_create' %}">Создать новую заметку</a></p>
+{% endblock %}

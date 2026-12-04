@@ -1,0 +1,23 @@
+{% extends "notes/base.html" %}
+
+{% block title %}Создание заметки{% endblock %}
+
+{% block content %}
+<h1>Создать заметку</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Заголовок:</label><br>
+        <input type="text" name="title" maxlength="200" required>
+    </p>
+
+    <p>
+        <label>Содержание:</label><br>
+        <textarea name="content" rows="8" cols="40"></textarea>
+    </p>
+
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
